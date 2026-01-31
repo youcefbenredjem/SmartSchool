@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة المعلم</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">👨‍🏫 <span>Teacher</span>Panel</div>
+
+    <div class="nav">
+      <button class="active" data-section="attendance"><span class="icon">📝</span> الحضور</button>
+      <button data-section="students"><span class="icon">👩‍🎓</span> التلاميذ</button>
+      <button data-section="classes"><span class="icon">🏷</span> الأقسام</button>
+      <button data-section="levels"><span class="icon">📚</span> السنوات</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <div class="topbar">
+      <button class="mobile-toggle" id="menuBtn">☰</button>
+      <div class="title" id="pageTitle">لوحة المعلم — الحضور</div>
+      <div class="right">
+        <button class="btn secondary" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+
+    <!-- ================= Attendance ================= -->
+    <section id="attendanceSection">
+
+      <div class="card">
+        <div class="card-header">
+          <h3>📝 تسجيل الحضور</h3>
+          <div class="actions">
+            <button class="btn secondary" id="autoSortBtn">🔀 ترتيب تلقائي</button>
+          </div>
+        </div>
+
+        <div class="flex wrap mb">
+          <div style="flex:1" id="classSelectTeacher"></div>
+          <input type="date" id="dateSelectTeacher" class="input" style="max-width:180px">
+        </div>
+
+        <div id="studentsGrid" class="grid"></div>
+      </div>
+
+    </section>
+
+    <!-- ================= Students ================= -->
+    <section id="studentsSection" class="hidden">
+
+      <div class="card">
+        <div class="card-header">
+          <h3>👩‍🎓 إدارة التلاميذ</h3>
+          <div class="actions">
+            <button class="btn primary" id="addStudentBtnUI">➕ إضافة تلميذ</button>
+          </div>
+        </div>
+
+        <div class="flex wrap mb">
+          <div style="flex:1" id="classSelectStudents"></div>
+        </div>
+
+        <div id="studentsListGrid" class="grid"></div>
+      </div>
+
+    </section>
+
+    <!-- ================= Classes ================= -->
+    <section id="classesSection" class="hidden">
+
+      <div class="card">
+        <div class="card-header">
+          <h3>🏷 إدارة الأقسام</h3>
+          <div class="actions">
+            <button class="btn primary" id="addClassBtnUI">➕ إضافة قسم</button>
+          </div>
+        </div>
+
+        <div id="classesGrid" class="grid"></div>
+      </div>
+
+    </section>
+
+    <!-- ================= Levels ================= -->
+    <section id="levelsSection" class="hidden">
+
+      <div class="card">
+        <div class="card-header">
+          <h3>📚 إدارة السنوات</h3>
+          <div class="actions">
+            <button class="btn primary" id="addLevelBtnUI">➕ إضافة سنة</button>
+          </div>
+        </div>
+
+        <div id="levelsGrid" class="grid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script type="module" src="teacher.js"></script>
+</body>
+</html>
